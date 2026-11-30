@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#7c2d12" />
+  <meta name="description" content="แบบตอบรับงานเลี้ยงเกษียณพี่สุนีย์" />
+  <title>ตอบรับงานเลี้ยงเกษียณพี่สุนีย์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="event-tag">RETIREMENT PARTY</span>
+        <span id="connectionBadge" class="connection" aria-live="polite">กำลังเชื่อมต่อ…</span>
+      </div>
+      <div class="hero-content">
+        <div class="party-icon" aria-hidden="true">🎉</div>
+        <div>
+          <p class="eyebrow">ขอเชิญร่วมงานเลี้ยงเกษียณ</p>
+          <h1>พี่สุนีย์</h1>
+          <p class="hero-copy">ร่วมส่งความสุขและความทรงจำดี ๆ ในค่ำคืนพิเศษ</p>
+        </div>
+      </div>
+      <div class="event-details">
+        <div><span class="detail-icon">▣</span><p><small>วันและเวลา</small><strong>18 ธันวาคม 2569 · 18.30 น.</strong></p></div>
+        <div><span class="detail-icon">⌖</span><p><small>สถานที่</small><strong>ร้านรื่นรส จตุจักร พระราม 3</strong></p></div>
+      </div>
+    </header>
+
+    <section class="intro-card">
+      <div>
+        <p class="eyebrow dark">แบบตอบรับเข้าร่วมงาน</p>
+        <h2>เลือกชื่อของคุณ แล้วแจ้งการเข้าร่วม</h2>
+        <p>คำตอบจะแสดงร่วมกันแบบเรียลไทม์สำหรับผู้ได้รับเชิญทั้งหมด 31 คน</p>
+      </div>
+      <span class="invite-count"><strong>31</strong> ผู้ได้รับเชิญ</span>
+    </section>
+
+    <section class="summary" aria-label="สรุปสถานะ">
+      <div class="summary-card total"><span>ทั้งหมด</span><strong id="totalCount">31</strong><small>คน</small></div>
+      <div class="summary-card attending"><span>เข้าร่วม</span><strong id="attendingCount">0</strong><small>คน</small></div>
+      <div class="summary-card declined"><span>ไม่เข้าร่วม</span><strong id="declinedCount">0</strong><small>คน</small></div>
+      <div class="summary-card pending"><span>ยังไม่ระบุ</span><strong id="pendingCount">31</strong><small>คน</small></div>
+      <div class="summary-card percent"><span>% เข้าร่วม</span><strong id="percentCount">0%</strong></div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>ตอบกลับแล้ว</span><strong id="responseProgress">0 / 31</strong></div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p id="lastUpdated" class="last-updated">ยังไม่มีผู้ตอบกลับ</p>
+      </div>
+    </section>
+
+    <section class="team-section">
+      <div class="section-title">
+        <div><p class="eyebrow dark">TEAM SUMMARY</p><h2>สรุปแยกทีม</h2></div>
+      </div>
+      <div id="teamSummary" class="team-grid"></div>
+    </section>
+
+    <section class="list-section">
+      <div class="section-title list-heading">
+        <div><p class="eyebrow dark">GUEST LIST</p><h2>รายชื่อผู้ได้รับเชิญ</h2></div>
+        <button id="exportButton" class="export-button"><span aria-hidden="true">⇩</span> Excel</button>
+      </div>
+      <div class="toolbar">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="พิมพ์ชื่อหรือนามสกุล" autocomplete="off" list="guestSuggestions" enterkeyhint="search" />
+          <button id="clearSearch" class="clear-search" type="button" aria-label="ล้างคำค้น" hidden>×</button>
+        </label>
+        <datalist id="guestSuggestions"></datalist>
+        <select id="teamFilter" class="team-filter" aria-label="กรองตามทีม">
+          <option value="all">ทุกทีม</option>
+          <option value="SP Trade MT">SP Trade MT</option>
+          <option value="SP Trade TT">SP Trade TT</option>
+          <option value="SP Trade CRM">SP Trade CRM</option>
+          <option value="SP Supply">SP Supply</option>
+        </select>
+      </div>
+      <div class="filter-row">
+        <div class="status-filters" role="group" aria-label="กรองสถานะ">
+          <button class="filter active" data-filter="all">ทั้งหมด</button>
+          <button class="filter" data-filter="attending">เข้าร่วม</button>
+          <button class="filter" data-filter="declined">ไม่เข้าร่วม</button>
+          <button class="filter" data-filter="pending">ยังไม่ระบุ</button>
+        </div>
+        <span id="searchResultCount" class="search-result-count">แสดง 31 จาก 31 คน</span>
+      </div>
+      <div id="guestList" class="guest-list" aria-live="polite">
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">จโ</div>
+          <div class="guest-info"><h3>น.ส. จรรยา โคยามา</h3><p>SP Trade MT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">ธเ</div>
+          <div class="guest-info"><h3>น.ส. ธีรดา เกียรติสุข</h3><p>SP Trade MT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">ปเ</div>
+          <div class="guest-info"><h3>น.ส. ปวันรัตน์ เลิศเจริญ</h3><p>SP Trade MT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">ภศ</div>
+          <div class="guest-info"><h3>น.ส. ภัทรนันท์ ศรีอุดร</h3><p>SP Trade MT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">รอ</div>
+          <div class="guest-info"><h3>น.ส. รวิษฎา อินทนกูล</h3><p>SP Trade MT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">วว</div>
+          <div class="guest-info"><h3>น.ส. วรกมล วูวงศ์</h3><p>SP Trade MT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">วส</div>
+          <div class="guest-info"><h3>น.ส. วิไลภรณ์ สุนไชยา</h3><p>SP Trade MT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">วท</div>
+          <div class="guest-info"><h3>น.ส. วีรวัลย์ ทิพาระดี</h3><p>SP Trade MT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">ศส</div>
+          <div class="guest-info"><h3>น.ส. ศุภาวรรณ สุทธิพิสิทธิ์ชัย</h3><p>SP Trade MT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">สเ</div>
+          <div class="guest-info"><h3>น.ส. สุวรรณา เพ็ชรรัตน์</h3><p>SP Trade MT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">พศ</div>
+          <div class="guest-info"><h3>นาย พิทวัส ศรีสอาดรักษ์</h3><p>SP Trade MT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">ศเ</div>
+          <div class="guest-info"><h3>นาย ศักดา เบ้าตุ่น</h3><p>SP Trade MT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">เด</div>
+          <div class="guest-info"><h3>น.ส. เกศรินทร์ ดวงแก้ว</h3><p>SP Trade TT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">ชพ</div>
+          <div class="guest-info"><h3>น.ส. ชนันปภา พรหมปัทมะ</h3><p>SP Trade TT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">ทไ</div>
+          <div class="guest-info"><h3>น.ส. ทิพย์วิมล ไพสิฐศรีสวัสดิ์</h3><p>SP Trade TT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">ธเ</div>
+          <div class="guest-info"><h3>น.ส. ธัญญ์นภัส เสถียรเรืองโชติ</h3><p>SP Trade TT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">วพ</div>
+          <div class="guest-info"><h3>น.ส. วัชราภรณ์ พาลี</h3><p>SP Trade TT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">สเ</div>
+          <div class="guest-info"><h3>น.ส. สุญาณี เกษมสวัสดิ์</h3><p>SP Trade TT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">ชโ</div>
+          <div class="guest-info"><h3>นาย ชลนิธิ โกมลหิรัญ</h3><p>SP Trade TT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">นว</div>
+          <div class="guest-info"><h3>นาย นครินทร์ วีรรัตน์</h3><p>SP Trade TT</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">สพ</div>
+          <div class="guest-info"><h3>น.ส. สมนึก พาลี</h3><p>SP Trade CRM</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">อค</div>
+          <div class="guest-info"><h3>น.ส. อภิญญา คำประกอบ</h3><p>SP Trade CRM</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">ปอ</div>
+          <div class="guest-info"><h3>นาง ปนัดดา อุณหะวณิชย์</h3><p>SP Trade CRM</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">ปจ</div>
+          <div class="guest-info"><h3>นาง ปลัดดา จันทวัฒน์</h3><p>SP Trade CRM</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">กบ</div>
+          <div class="guest-info"><h3>นาย กำพล บุญนอก</h3><p>SP Trade CRM</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">จศ</div>
+          <div class="guest-info"><h3>นาย จิรวัฒน์ ศรีวิเชียร</h3><p>SP Trade CRM</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">วพ</div>
+          <div class="guest-info"><h3>นาย วรรณศักดิ์ พอใจ</h3><p>SP Trade CRM</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">กอ</div>
+          <div class="guest-info"><h3>น.ส. กิ่งแก้ว อยู่เย็น</h3><p>SP Supply</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">สล</div>
+          <div class="guest-info"><h3>น.ส. สุปรียา ลาภะ</h3><p>SP Supply</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">นห</div>
+          <div class="guest-info"><h3>นาย นิสิต หวังเมธีกุล</h3><p>SP Supply</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+        <article class="guest-card pending" data-static="true">
+          <div class="avatar">อเ</div>
+          <div class="guest-info"><h3>นาย อดิเทพ เทพส่องแสง</h3><p>SP Supply</p></div>
+          <button class="status-button pending" type="button" disabled>กำลังโหลด…</button>
+        </article>
+      </div>
+      <div id="emptyState" class="empty-state" hidden>ไม่พบรายชื่อที่ค้นหา</div>
+    </section>
+
+    <footer>
+      <p>กรุณาตอบเฉพาะรายชื่อของตนเอง · คำตอบของคุณสามารถแก้ไขได้จากอุปกรณ์เดิม</p>
+    </footer>
+  </main>
+
+  <dialog id="responseDialog" class="dialog">
+    <form method="dialog" id="responseForm">
+      <button type="button" class="dialog-close" id="dialogClose" aria-label="ปิด">×</button>
+      <div class="dialog-icon">✦</div>
+      <p class="eyebrow dark">ตอบรับคำเชิญ</p>
+      <h2 id="dialogName">ชื่อผู้ได้รับเชิญ</h2>
+      <p id="dialogTeam" class="dialog-team"></p>
+      <p class="dialog-question">คุณจะเข้าร่วมงานเลี้ยงเกษียณพี่สุนีย์หรือไม่?</p>
+      <div class="response-options">
+        <label class="response-option yes">
+          <input type="radio" name="attendance" value="attending" required />
+          <span class="option-check">✓</span>
+          <span><strong>เข้าร่วม</strong><small>ยินดีไปร่วมงาน</small></span>
+        </label>
+        <label class="response-option no">
+          <input type="radio" name="attendance" value="declined" required />
+          <span class="option-check">×</span>
+          <span><strong>ไม่เข้าร่วม</strong><small>ไม่สะดวกเข้าร่วม</small></span>
+        </label>
+      </div>
+      <p id="dialogError" class="dialog-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancelButton" class="secondary-button">ยกเลิก</button>
+        <button id="confirmButton" type="submit" class="primary-button">บันทึกคำตอบ</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- โหลดสคริปต์หลักจากไฟล์ภายในก่อน เพื่อให้รายชื่อและค้นหาทำงานทันทีแม้ CDN ช้า -->
+  <script src="app-config.js"></script>
+  <script src="app.js"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</body>
+</html>
