@@ -1,0 +1,9 @@
+{
+  "name": "ตอบรับงานเลี้ยงเกษียณพี่สุนีย์",
+  "short_name": "ตอบรับงานพี่สุนีย์",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f4ef",
+  "theme_color": "#7c2d12",
+  "lang": "th"
+}

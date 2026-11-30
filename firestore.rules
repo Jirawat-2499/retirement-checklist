@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /attendance/{guestId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && guestId.matches('guest-(0[1-9]|[12][0-9]|3[0-2])')
+        && guestId != 'guest-19'
+        && request.resource.data.keys().hasOnly(['guestId','status','ownerUid','createdAt','updatedAt','source'])
+        && request.resource.data.guestId == guestId
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status in ['attending','declined']
+        && request.resource.data.source == 'line-web';
+      allow update: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.guestId == guestId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.keys().hasOnly(['guestId','status','ownerUid','createdAt','updatedAt','source'])
+        && request.resource.data.status in ['attending','declined']
+        && request.resource.data.source == 'line-web';
+      allow delete: if false;
+    }
+  }
+}
