@@ -1,11 +1,8 @@
-// วางค่า Firebase Web App Config ของโครงการคุณที่นี่
-// ถ้ายังไม่ใส่ค่า แอปจะเปิดใน "โหมดทดลอง" ซึ่งบันทึกเฉพาะอุปกรณ์นั้น
-// ใช้ตัวแปร global เพื่อให้เปิด index.html โดยตรงและเปิดผ่าน LINE WebView ได้
-window.firebaseConfig = {
-  apiKey: "REPLACE_WITH_FIREBASE_API_KEY",
-  authDomain: "REPLACE_WITH_PROJECT.firebaseapp.com",
-  projectId: "REPLACE_WITH_PROJECT_ID",
-  storageBucket: "REPLACE_WITH_PROJECT.firebasestorage.app",
-  messagingSenderId: "REPLACE_WITH_SENDER_ID",
-  appId: "REPLACE_WITH_APP_ID"
+// นำ URL ที่ได้จาก Deploy > New deployment > Web app ของ Google Apps Script มาวางที่นี่
+window.APP_CONFIG = {
+  GOOGLE_SCRIPT_URL: "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE",
+  EVENT_NAME: "งานเลี้ยงเกษียณพี่สุนีย์",
+  EVENT_DATE: "18 ธันวาคม 2569",
+  EVENT_TIME: "18.30 น.",
+  EVENT_VENUE: "ร้านรื่นรส จตุจักร พระราม 3"
 };
